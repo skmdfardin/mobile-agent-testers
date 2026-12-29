@@ -258,7 +258,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 10   # model usage: see "Costs and limits" in the README
+      max-parallel: 2   # our usage: at most 2 agent testers at once
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.android) }}
     steps:
@@ -561,7 +561,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 10   # model usage: see "Costs and limits" in the README
+      max-parallel: 2   # our usage: at most 2 agent testers at once
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.web) }}
     steps:
